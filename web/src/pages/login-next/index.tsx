@@ -1,5 +1,4 @@
-import { BrandLogo } from '@/components/brand-logo';
-import { LanguageMenu } from '@/components/language-menu';
+import { LoginPageHeader } from '@/components/login-page-header';
 import { useAuth } from '@/hooks/auth-hooks';
 import { useLogin, useRegister } from '@/hooks/use-login-request';
 import { useSystemConfig } from '@/hooks/use-system-request';
@@ -9,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
 import Spotlight from '@/components/spotlight';
+import ThemeSwitch from '@/components/theme-switch';
 import { Button, ButtonLoading } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -329,15 +329,7 @@ const Login = () => {
       <div className=" h-[inherit] relative overflow-auto">
         <BgSvg isPaused />
 
-        <header className="absolute inset-x-0 top-3 z-20 flex flex-col gap-4 px-4 pt-6 text-text-primary sm:px-10 sm:pt-10">
-          <div className="flex items-center justify-between gap-4">
-            <BrandLogo className="sm:h-9" />
-            <LanguageMenu />
-          </div>
-          <h1 className="text-center text-3xl font-medium sm:text-4xl">
-            {t('title')}
-          </h1>
-        </header>
+        <LoginPageHeader title={t('title')} />
         <div className="relative z-10 flex flex-col items-center justify-center min-h-[1050px] px-4 sm:px-6 lg:px-8">
           {/* Login Form */}
           <FlipCard3D isLoginPage={isLoginPage}>
@@ -352,6 +344,7 @@ const Login = () => {
               t={t}
             />
           </FlipCard3D>
+          <ThemeSwitch className="mt-8" />
         </div>
       </div>
     </>

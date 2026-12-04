@@ -20,17 +20,20 @@ import { cn } from '@/lib/utils';
 import { Root, Thumb } from '@radix-ui/react-switch';
 import { LucideMoon, LucideSun } from 'lucide-react';
 import { forwardRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const ThemeSwitch = forwardRef<
   React.ElementRef<typeof Root>,
   React.ComponentPropsWithoutRef<typeof Root>
 >(function ThemeSwitch({ className, ...props }, ref) {
+  const { t } = useTranslation();
   const { setTheme } = useTheme();
   const isDark = useIsDarkTheme();
 
   return (
     <Root
       ref={ref}
+      aria-label={t('chat.dark')}
       className={cn(
         'group/theme-switch relative rounded-full outline-none self-center focus-visible:ring-1 focus-visible:ring-accent-primary',
         className,

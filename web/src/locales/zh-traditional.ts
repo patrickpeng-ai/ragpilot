@@ -1403,6 +1403,7 @@ export default {
     },
 
     admin: {
+      loginTitle: '管理後台',
       confirm: '確認',
       close: '關閉',
       yes: '是',

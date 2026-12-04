@@ -9,8 +9,9 @@ import { useMutation } from '@tanstack/react-query';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
-import { BrandLogo } from '@/components/brand-logo';
+import { LoginPageHeader } from '@/components/login-page-header';
 import Spotlight from '@/components/spotlight';
+import ThemeSwitch from '@/components/theme-switch';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -34,7 +35,6 @@ import { adminStorage } from '@/utils/authorization-util';
 
 import { login } from '@/services/admin-service';
 
-import ThemeSwitch from '../../components/theme-switch';
 import { BgSvg } from '../login-next/bg';
 
 import { CurrentUserInfoContext } from './layouts/root-layout';
@@ -42,7 +42,7 @@ import { CurrentUserInfoContext } from './layouts/root-layout';
 function AdminLogin() {
   const navigate = useNavigate();
   const [, setCurrentUserInfo] = useContext(CurrentUserInfoContext);
-  const { t, i18n } = useTranslation('translation', { keyPrefix: 'login' });
+  const { t } = useTranslation('translation', { keyPrefix: 'login' });
   const { isLogin } = useAuth(adminStorage);
 
   const loginMutation = useMutation({
@@ -135,18 +135,7 @@ function AdminLogin() {
 
         <BgSvg isPaused={true} />
 
-        <div className="absolute top-3 left-0 w-full">
-          <div className="absolute mt-12 ml-4 flex items-center gap-3 sm:ml-12">
-            <BrandLogo className="h-8 w-auto shrink-0" />
-            <span className="text-xl font-bold">
-              {i18n.t('header.productName', { defaultValue: 'CM RAG' })}
-            </span>
-          </div>
-
-          <h1 className="mt-[6.5rem] text-4xl font-medium text-center mb-12">
-            {t('loginTitle', { keyPrefix: 'admin' })}
-          </h1>
-        </div>
+        <LoginPageHeader title={t('loginTitle', { keyPrefix: 'admin' })} />
 
         <div className="flex items-center justify-center w-screen">
           <div className="w-full max-w-[540px] mt-72 mb-48">

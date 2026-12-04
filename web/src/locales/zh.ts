@@ -3611,6 +3611,7 @@ Tokenizer 会根据所选方式将内容存储为对应的数据结构。`,
     },
 
     admin: {
+      loginTitle: '管理后台',
       confirm: '确认',
       close: '关闭',
       yes: '是',
