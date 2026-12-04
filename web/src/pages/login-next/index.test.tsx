@@ -20,7 +20,15 @@ jest.mock('react-router', () => ({
 }));
 
 jest.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({
+    t: (key: string) => key,
+    i18n: { language: 'zh-Hans' },
+  }),
+}));
+
+jest.mock('@/locales/config', () => ({
+  changeLanguageAsync: jest.fn(),
+  supportedLanguages: [{ code: 'zh-Hans', displayName: '简体中文' }],
 }));
 
 jest.mock('@/utils', () => ({ rsaPsw: jest.fn() }));
@@ -50,6 +58,12 @@ afterAll(() => {
 describe('login registration entry', () => {
   beforeEach(() => {
     MockUseSystemConfig.mockReturnValue({ config: undefined, loading: true });
+  });
+
+  it('labels the language menu with the active language', () => {
+    render(<Login />);
+
+    expect(screen.getByRole('button', { name: '简体中文' })).toBeEnabled();
   });
 
   it.each([0, false])(

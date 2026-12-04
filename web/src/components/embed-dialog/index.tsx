@@ -436,13 +436,17 @@ window.addEventListener('message',e=>{
                       name="widgetFooterText"
                       label="Footer text"
                     >
-                      <Input placeholder="Powered by RAGFlow"></Input>
+                      <Input
+                        placeholder={t('chat.widgetPoweredBy', {
+                          productName: t('header.productName'),
+                        })}
+                      />
                     </RAGFlowFormItem>
                     <RAGFlowFormItem
                       name="widgetFooterLink"
                       label="Footer redirect link"
                     >
-                      <Input placeholder="https://ragflow.io"></Input>
+                      <Input placeholder="https://example.com" />
                     </RAGFlowFormItem>
                     <FormField
                       control={form.control}

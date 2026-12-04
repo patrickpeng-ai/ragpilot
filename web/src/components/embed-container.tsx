@@ -14,9 +14,10 @@
  *  limitations under the License.
  */
 
-import { useFetchAppConf } from '@/hooks/logic-hooks';
 import { RefreshCcw } from 'lucide-react';
 import { PropsWithChildren } from 'react';
+import { useTranslation } from 'react-i18next';
+import { BrandMarkSrc } from './brand-logo';
 import { RAGFlowAvatar } from './ragflow-avatar';
 import { Button } from './ui/button';
 
@@ -34,7 +35,8 @@ export function EmbedContainer({
   handleReset,
   hideReset = false,
 }: EmbedContainerProps) {
-  const appConf = useFetchAppConf();
+  const { t } = useTranslation();
+  const productName = t('header.productName');
 
   return (
     <section className="h-[100vh] flex justify-center items-center">
@@ -55,9 +57,13 @@ export function EmbedContainer({
             </div>
           </div>
           <div className="flex items-center gap-2 md:ml-auto md:mr-3 shrink-0">
-            <img src="/logo.svg" alt="" className="h-6 md:h-8" />
-            <span className="hidden md:inline-block text-lg font-bold text-foreground">
-              {appConf.appName}
+            <img
+              src={BrandMarkSrc}
+              alt=""
+              className="size-6 shrink-0 md:size-8"
+            />
+            <span className="sr-only text-lg font-bold text-foreground md:not-sr-only">
+              {productName}
             </span>
           </div>
           {hideReset || (

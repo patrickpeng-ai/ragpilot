@@ -1,3 +1,5 @@
+import { BrandLogo } from '@/components/brand-logo';
+import { LanguageMenu } from '@/components/language-menu';
 import { useAuth } from '@/hooks/auth-hooks';
 import { useLogin, useRegister } from '@/hooks/use-login-request';
 import { useSystemConfig } from '@/hooks/use-system-request';
@@ -327,21 +329,15 @@ const Login = () => {
       <div className=" h-[inherit] relative overflow-auto">
         <BgSvg isPaused />
 
-        <div className="z-20 absolute top-3 flex flex-col items-center mb-12 w-full text-text-primary">
-          <div className="flex items-center mb-4 w-full pl-10 pt-10 ">
-            <div className="w-12 h-12 p-2 rounded-lg flex items-center justify-center mr-3">
-              <img
-                src={'/logo.svg'}
-                alt="logo"
-                className="size-8 mr-[12] cursor-pointer"
-              />
-            </div>
-            <div className="text-xl font-bold self-center">RAGFlow</div>
+        <header className="absolute inset-x-0 top-3 z-20 flex flex-col gap-4 px-4 pt-6 text-text-primary sm:px-10 sm:pt-10">
+          <div className="flex items-center justify-between gap-4">
+            <BrandLogo className="sm:h-9" />
+            <LanguageMenu />
           </div>
-          <h1 className="text-[36px] font-medium  text-center mb-2">
+          <h1 className="text-center text-3xl font-medium sm:text-4xl">
             {t('title')}
           </h1>
-        </div>
+        </header>
         <div className="relative z-10 flex flex-col items-center justify-center min-h-[1050px] px-4 sm:px-6 lg:px-8">
           {/* Login Form */}
           <FlipCard3D isLoginPage={isLoginPage}>

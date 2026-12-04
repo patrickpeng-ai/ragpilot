@@ -4,7 +4,6 @@ import path from 'path';
 import { defineConfig, loadEnv } from 'vite';
 import { createHtmlPlugin } from 'vite-plugin-html';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
-import { appName } from './src/conf.json';
 
 // Inject code location data attributes for react-dev-inspector
 const inspectorBabelPlugin = (): import('vite').Plugin => ({
@@ -68,10 +67,6 @@ export default defineConfig(({ mode }) => {
       viteStaticCopy({
         targets: [
           {
-            src: 'src/conf.json',
-            dest: './',
-          },
-          {
             src: 'node_modules/monaco-editor/min/vs/',
             dest: './',
           },
@@ -85,13 +80,7 @@ export default defineConfig(({ mode }) => {
           },
         ],
       }),
-      createHtmlPlugin({
-        inject: {
-          data: {
-            title: appName,
-          },
-        },
-      }),
+      createHtmlPlugin(),
       inspectorServer(),
     ],
     resolve: {

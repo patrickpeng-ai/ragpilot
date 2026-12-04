@@ -661,8 +661,11 @@ const UploadModal: React.FC<UploadModalProps> = ({
         t('skills.validation.valid') || 'Valid skill format',
       );
 
-      // 4. Upload to RAGFlow
-      setGitProgress('Uploading to RAGFlow...');
+      setGitProgress(
+        t('skills.uploadingToProduct', {
+          productName: t('header.productName'),
+        }),
+      );
       const skillName =
         validation.name || repo.toLowerCase().replace(/[^a-z0-9_-]/g, '-');
 

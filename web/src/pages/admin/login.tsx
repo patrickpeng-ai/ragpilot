@@ -9,6 +9,7 @@ import { useMutation } from '@tanstack/react-query';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
+import { BrandLogo } from '@/components/brand-logo';
 import Spotlight from '@/components/spotlight';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
@@ -41,7 +42,7 @@ import { CurrentUserInfoContext } from './layouts/root-layout';
 function AdminLogin() {
   const navigate = useNavigate();
   const [, setCurrentUserInfo] = useContext(CurrentUserInfoContext);
-  const { t } = useTranslation('translation', { keyPrefix: 'login' });
+  const { t, i18n } = useTranslation('translation', { keyPrefix: 'login' });
   const { isLogin } = useAuth(adminStorage);
 
   const loginMutation = useMutation({
@@ -135,9 +136,11 @@ function AdminLogin() {
         <BgSvg isPaused={true} />
 
         <div className="absolute top-3 left-0 w-full">
-          <div className="absolute mt-12 ml-12 flex items-center">
-            <img className="size-8 mr-5" src="/logo.svg" alt="logo" />
-            <span className="text-xl font-bold">RAGFlow</span>
+          <div className="absolute mt-12 ml-4 flex items-center gap-3 sm:ml-12">
+            <BrandLogo className="h-8 w-auto shrink-0" />
+            <span className="text-xl font-bold">
+              {i18n.t('header.productName', { defaultValue: 'CM RAG' })}
+            </span>
           </div>
 
           <h1 className="mt-[6.5rem] text-4xl font-medium text-center mb-12">

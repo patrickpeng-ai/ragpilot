@@ -50,7 +50,7 @@ export const supportedLanguages = supportedLanguageCodes.map((code) => {
 });
 
 export const DEFAULT_LANGUAGE_CODE =
-  import.meta.env.VITE_DEFAULT_LANGUAGE_CODE || LanguageAbbreviation.En;
+  import.meta.env.VITE_DEFAULT_LANGUAGE_CODE || LanguageAbbreviation.Zh;
 
 // Enterprise customization overlays: the enterprise repository carries real
 // implementations of these same-path files (`web/src/ee/locales/*-private.ts`);
@@ -87,7 +87,7 @@ i18n
     },
     supportedLngs: supportedLanguageCodes,
     resources,
-    fallbackLng: DEFAULT_LANGUAGE_CODE,
+    fallbackLng: LanguageAbbreviation.En,
     interpolation: {
       escapeValue: false,
     },
@@ -136,6 +136,7 @@ export const changeLanguageAsync = async (
   updateDocumentLocale(lng);
 
   await i18n.changeLanguage(normalizedLng);
+  document.title = i18n.t('header.productName', { defaultValue: 'CM RAG' });
 };
 
 export const initLanguage = async (): Promise<void> => {

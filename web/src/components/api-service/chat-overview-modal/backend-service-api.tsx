@@ -18,22 +18,24 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 import { CopyToClipboardWithText } from '@/components/copy-to-clipboard';
-import { useTranslate } from '@/hooks/common-hooks';
+import { useTranslation } from 'react-i18next';
 
 const BackendServiceApi = ({ show }: { show(): void }) => {
-  const { t } = useTranslate('chat');
+  const { t } = useTranslation();
 
   return (
     <Card>
       <CardHeader>
         <div className="flex items-center gap-4">
-          <CardTitle>RAGFlow API</CardTitle>
-          <Button onClick={show}>{t('apiKey')}</Button>
+          <CardTitle>
+            {t('chat.brandApi', { productName: t('header.productName') })}
+          </CardTitle>
+          <Button onClick={show}>{t('chat.apiKey')}</Button>
         </div>
       </CardHeader>
       <CardContent>
         <div className="flex items-center gap-2">
-          <b className="font-semibold">{t('backendServiceApi')}</b>
+          <b className="font-semibold">{t('chat.backendServiceApi')}</b>
           <CopyToClipboardWithText
             text={location.origin}
           ></CopyToClipboardWithText>

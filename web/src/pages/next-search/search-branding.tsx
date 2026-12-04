@@ -14,13 +14,14 @@
  *  limitations under the License.
  */
 
+import { BrandMarkSrc } from '@/components/brand-logo';
 import { useFetchTokenListBeforeOtherStep } from '@/components/embed-dialog/use-show-embed-dialog';
 import { Button } from '@/components/ui/button';
 import { SharedFrom } from '@/constants/chat';
-import { cn } from '@/lib/utils';
 import { Routes } from '@/routes';
 import { Send } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useFetchSearchDetail } from '../next-searches/hooks';
 import EmbedAppModal from './embed-app-modal';
 
@@ -56,22 +57,37 @@ function EmbedIcon() {
   );
 }
 
-export function RAGFlowLogo({
+export function SearchBranding({
   onClick,
   showEmbedIcon = true,
 }: {
-  onClick?: React.MouseEventHandler<HTMLHeadingElement>;
+  onClick?: () => void;
   showEmbedIcon?: boolean;
 }) {
+  const { t } = useTranslation();
+  const branding = (
+    <span className="flex items-center gap-2">
+      <img src={BrandMarkSrc} alt="" className="size-8 shrink-0 sm:size-9" />
+      <span className="bg-gradient-to-l from-[#40EBE3] to-[#4A51FF] bg-clip-text text-2xl font-bold text-transparent sm:text-4xl">
+        {t('header.productName')}
+      </span>
+    </span>
+  );
+
   return (
     <div className="flex gap-4 items-center">
-      <h1
-        onClick={onClick}
-        className={cn(
-          'text-4xl font-bold bg-gradient-to-l from-[#40EBE3] to-[#4A51FF] bg-clip-text',
+      <h1>
+        {onClick ? (
+          <button
+            type="button"
+            onClick={onClick}
+            className="block cursor-pointer"
+          >
+            {branding}
+          </button>
+        ) : (
+          branding
         )}
-      >
-        RAGFlow
       </h1>
       {showEmbedIcon && <EmbedIcon></EmbedIcon>}
     </div>
